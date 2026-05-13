@@ -1,206 +1,1969 @@
-# Portafolio Profesional — Kevin
-**Diseñador Gráfico & UX/UI**
+<!DOCTYPE html>
+<html lang="es" data-theme="dark" data-lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kevin Navarrete — Diseñador Gráfico & UX/UI con +5 años de experiencia en identidad visual, interfaces digitales y e-learning. Bogotá, Colombia." />
+  <meta name="keywords" content="Kevin Navarrete, diseñador gráfico, UX/UI designer, Figma, branding, portafolio, Bogotá, Colombia" />
+  <meta name="author" content="Kevin Julian Navarrete Rodríguez" />
+  <meta property="og:title" content="Kevin Navarrete — Diseñador Gráfico & UX/UI" />
+  <meta property="og:description" content="Portafolio profesional de diseño gráfico, UX/UI y experiencia de usuario. Más de 5 años creando marcas e interfaces digitales." />
+  <meta property="og:type" content="website" />
+  <title>Kevin Navarrete — Diseñador Gráfico & UX/UI</title>
 
----
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
 
-## Estructura del proyecto
+  <style>
+    /* ===== DESIGN TOKENS ===== */
+    :root {
+      --gold: #C9A96E;
+      --gold-light: #E4CFA0;
+      --gold-dim: #8A6F42;
+      --radius: 2px;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
 
-```
-portfolio/
-└── index.html        ← Todo el portafolio en un solo archivo
-```
+    [data-theme="dark"] {
+      --bg: #0D0D0B;
+      --bg2: #141412;
+      --bg3: #1A1A17;
+      --surface: #1F1F1C;
+      --border: rgba(201, 169, 110, 0.15);
+      --border-hover: rgba(201, 169, 110, 0.35);
+      --text: #F2EDE4;
+      --text-muted: #8A8678;
+      --text-dim: #4A4840;
+      --card-bg: #16161300;
+    }
 
-El sitio es **100% autocontenido** — un único archivo HTML con HTML, CSS y JS integrados. Sin dependencias externas (excepto las fuentes de Google Fonts, que se cargan desde CDN).
+    [data-theme="light"] {
+      --bg: #F7F4EE;
+      --bg2: #EDE9E1;
+      --bg3: #E3DDD5;
+      --surface: #FFFFFF;
+      --border: rgba(100, 80, 40, 0.15);
+      --border-hover: rgba(100, 80, 40, 0.35);
+      --text: #1A1714;
+      --text-muted: #6B6560;
+      --text-dim: #B5B0A8;
+      --card-bg: rgba(255,255,255,0.6);
+    }
 
----
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    ul { list-style: none; }
 
-## Correr localmente
+    /* ===== CUSTOM SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
 
-**Opción A — Sin instalación** (la más simple):
-Abre `index.html` directamente en tu navegador.
+    /* ===== TYPOGRAPHY ===== */
+    .serif { font-family: 'Cormorant Garamond', serif; }
+    .display {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+    }
 
-**Opción B — Con servidor local** (recomendado para desarrollo):
-```bash
-# Python
-python -m http.server 8000
+    /* ===== LAYOUT ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 7rem 0; }
 
-# Node.js (si tienes npx)
-npx serve .
+    /* ===== HEADER / NAV ===== */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.5rem 0;
+      transition: background var(--transition), backdrop-filter var(--transition);
+    }
+    header.scrolled {
+      background: rgba(13, 13, 11, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="light"] header.scrolled {
+      background: rgba(247, 244, 238, 0.85);
+    }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+    .nav-links a {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-controls { display: flex; align-items: center; gap: 1rem; }
+    .btn-icon {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      transition: all 0.3s;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+    }
+    .btn-icon:hover { border-color: var(--gold); color: var(--gold); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; }
+    .hamburger span { width: 22px; height: 1px; background: var(--text); transition: all 0.3s; }
 
-# Luego abre: http://localhost:8000
-```
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 99;
+      background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2.5rem;
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.77,0,0.18,1);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
 
----
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 0; position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201,169,110,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 80px 80px;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+      padding-top: 8rem;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s both;
+    }
+    .hero-tag-line { width: 40px; height: 1px; background: var(--gold); }
+    .hero-headline {
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s 0.1s both;
+    }
+    .hero-headline em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: var(--text-muted);
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.8s 0.2s both;
+    }
+    .hero-ctas {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.3s both;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      padding: 0.9rem 2rem;
+      background: var(--gold);
+      color: #0D0D0B;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: all 0.3s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      padding: 0.9rem 2rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: all 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .hero-scroll {
+      position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      animation: fadeIn 1s 1s both;
+    }
+    .hero-scroll span { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollDown 2s ease-in-out infinite;
+    }
+    .hero-stats {
+      position: absolute; right: 2rem; bottom: 4rem;
+      display: flex; flex-direction: column; gap: 2rem;
+      animation: fadeIn 1s 0.5s both;
+    }
+    .hero-stat { text-align: right; }
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-stat-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
 
-## Despliegue
+    /* ===== PROJECTS ===== */
+    .section-header { margin-bottom: 4rem; }
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+    }
+    .section-header h2 em { font-style: italic; color: var(--gold); }
+    .section-header p { color: var(--text-muted); max-width: 480px; margin-top: 1rem; }
 
-### Netlify (recomendado)
-1. Ve a [netlify.com](https://netlify.com)
-2. Arrastra y suelta la carpeta `portfolio/` en el área de deploy
-3. ¡Listo! Obtienes una URL en segundos.
+    .filters {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .filter-btn {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: all 0.3s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0D0D0B;
+    }
 
-### Vercel
-1. Instala Vercel CLI: `npm i -g vercel`
-2. Desde la carpeta portfolio: `vercel`
-3. Sigue las instrucciones.
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s;
+      position: relative;
+      background: var(--bg2);
+    }
+    .project-card:hover { border-color: var(--gold-dim); transform: translateY(-4px); }
+    .project-card.col-8 { grid-column: span 8; }
+    .project-card.col-4 { grid-column: span 4; }
+    .project-card.col-6 { grid-column: span 6; }
+    .project-card.col-12 { grid-column: span 12; }
+    .project-card.hidden { display: none; }
 
-### GitHub Pages
-1. Sube `index.html` a un repositorio en GitHub
-2. Ve a Settings → Pages → Source: main branch
-3. Tu sitio estará en `https://tuusuario.github.io/tu-repo`
+    .project-thumb {
+      aspect-ratio: 16/10;
+      position: relative; overflow: hidden;
+    }
+    .project-thumb-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+    .project-card:hover .project-thumb-img { transform: scale(1.05); }
+    .project-thumb-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--gold-dim);
+      transition: transform 0.6s;
+    }
+    .project-card:hover .project-thumb-placeholder { transform: scale(1.05); }
+    .project-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,13,11,0.9) 0%, transparent 60%);
+      display: flex; align-items: flex-end;
+      padding: 1.5rem;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .project-card:hover .project-overlay { opacity: 1; }
+    .project-overlay-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .project-info { padding: 1.5rem; }
+    .project-cat {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.5rem;
+    }
+    .project-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 300;
+      margin-bottom: 0.5rem;
+    }
+    .project-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
 
----
+    /* ===== PROJECT MODAL ===== */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      max-width: 900px; width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      transform: translateY(20px);
+      transition: transform 0.4s;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal-header { padding: 2rem 2rem 0; display: flex; justify-content: space-between; align-items: flex-start; }
+    .modal-close {
+      width: 36px; height: 36px; border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); transition: all 0.3s; flex-shrink: 0;
+    }
+    .modal-close:hover { border-color: var(--gold); color: var(--gold); }
+    /* image wrapper — overflow visible so arrows protrude */
+    .modal-image {
+      width: 100%; aspect-ratio: 16/9;
+      position: relative; margin: 1.5rem 0;
+      overflow: visible;
+    }
+    .modal-image-inner {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem; font-weight: 300; color: var(--gold-dim);
+      overflow: hidden;
+    }
+    .modal-image-inner img { width:100%; height:100%; object-fit:cover; display:block; }
+    .modal-body { padding: 0 2rem 2rem; }
+    .modal-body h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 300; margin-bottom: 0.5rem;
+    }
+    .modal-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0 1.5rem; }
+    .modal-tag {
+      padding: 0.3rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .modal-desc { font-size: 1rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; }
+    .modal-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+    .modal-meta-item label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 0.25rem; }
+    .modal-meta-item span { font-size: 0.9rem; color: var(--text-muted); }
+    /* Figma prototype block */
+    .modal-figma {
+      margin-top: 1.5rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .modal-figma-label {
+      font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.75rem; display: block;
+    }
+    .modal-figma-link {
+      display: inline-flex; align-items: center; gap: 0.65rem;
+      padding: 0.75rem 1.5rem;
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      color: var(--gold);
+      font-size: 0.8rem; letter-spacing: 0.08em;
+      transition: all 0.3s;
+    }
+    .modal-figma-link:hover { background: var(--gold); color: #0D0D0B; }
+    .modal-figma-link svg { width: 16px; height: 16px; flex-shrink: 0; }
 
-## Cómo personalizar
+    /* ===== MODAL GALLERY ===== */
+    .modal-gallery {
+      display: flex; gap: 0.5rem; overflow-x: auto;
+      padding: 0 2rem 0.75rem; margin-bottom: 0;
+      scrollbar-width: thin; scrollbar-color: var(--gold-dim) transparent;
+    }
+    .modal-gallery::-webkit-scrollbar { height: 3px; }
+    .modal-gallery::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+    .modal-gallery-thumb {
+      flex-shrink: 0; width: 80px; height: 52px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden; cursor: pointer;
+      transition: border-color 0.3s, transform 0.2s;
+    }
+    .modal-gallery-thumb:hover { border-color: var(--gold-dim); }
+    .modal-gallery-thumb.active { border-color: var(--gold); transform: scale(1.05); }
+    .modal-gallery-thumb img { width:100%; height:100%; object-fit:cover; }
+    .modal-img-counter {
+      font-size: 0.68rem; letter-spacing: 0.12em; color: var(--text-dim);
+      text-align: right; padding: 0 2rem 0.35rem;
+    }
+    .modal-img-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 40px; height: 40px; z-index: 10;
+      background: rgba(13,13,11,0.75); border: 1px solid rgba(201,169,110,0.4);
+      border-radius: var(--radius); color: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.25s; font-size: 1.1rem;
+      line-height: 1;
+    }
+    .modal-img-nav:hover { background: rgba(201,169,110,0.25); border-color: var(--gold); }
+    .modal-img-nav.prev { left: 14px; }
+    .modal-img-nav.next { right: 14px; }
+    .modal-img-nav.hidden { opacity: 0; pointer-events: none; }
 
-### 1. Información personal (Hero)
-Busca la sección `/* DATA */` en el `<script>` y edita los textos directamente en el HTML del hero.
+    /* ===== CERTIFICACIONES ===== */
+    .certs-section { margin-top: 4rem; }
+    .certs-section h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 300;
+      margin-bottom: 2rem; padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .cert-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      transition: all 0.3s;
+      display: flex; flex-direction: column; gap: 0.5rem;
+      position: relative; overflow: hidden;
+    }
+    .cert-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--gold-dim);
+      transition: background 0.3s;
+    }
+    .cert-card:hover { border-color: var(--gold-dim); transform: translateY(-2px); }
+    .cert-card:hover::before { background: var(--gold); }
+    .cert-platform {
+      font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500;
+    }
+    .cert-name { font-size: 0.9rem; font-weight: 500; line-height: 1.4; }
+    .cert-year { font-size: 0.72rem; color: var(--text-dim); margin-top: auto; }
 
-Para cambiar nombre, especialidad y descripción, edita el objeto de traducciones `i18n`:
-```js
-const i18n = {
-  es: {
-    "hero.headline": "Diseño que<br><em>comunica,</em>...",
-    "hero.sub": "Tu descripción aquí...",
-    // ...
+    /* ===== WHATSAPP BUTTON ===== */
+    .whatsapp-btn {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 150;
+      width: 56px; height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+      transition: all 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.1) translateY(-2px);
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.45);
+    }
+    .whatsapp-btn svg { width: 28px; height: 28px; fill: #fff; }
+    .whatsapp-tooltip {
+      position: absolute; right: 68px; top: 50%; transform: translateY(-50%);
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 0.4rem 0.85rem;
+      font-size: 0.75rem; letter-spacing: 0.06em; color: var(--text-muted);
+      white-space: nowrap; pointer-events: none;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .whatsapp-btn:hover .whatsapp-tooltip { opacity: 1; }
+
+    /* ===== ABOUT ===== */
+    #about { background: var(--bg2); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .about-portrait {
+      position: relative; aspect-ratio: 3/4;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-portrait-inner {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem; font-weight: 300;
+      color: var(--gold-dim);
+    }
+    .about-portrait::before {
+      content: '';
+      position: absolute; top: -1px; left: -1px;
+      width: 60px; height: 60px;
+      border-top: 2px solid var(--gold);
+      border-left: 2px solid var(--gold);
+    }
+    .about-portrait::after {
+      content: '';
+      position: absolute; bottom: -1px; right: -1px;
+      width: 60px; height: 60px;
+      border-bottom: 2px solid var(--gold);
+      border-right: 2px solid var(--gold);
+    }
+    .about-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 300;
+      line-height: 1.15; margin-bottom: 1.5rem;
+    }
+    .about-text h2 em { font-style: italic; color: var(--gold); }
+    .about-text p { color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem; }
+    .skills-section { margin-top: 3rem; }
+    .skills-section h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 300; margin-bottom: 1.5rem;
+    }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+    .skill-item { display: flex; flex-direction: column; gap: 0.4rem; }
+    .skill-name { font-size: 0.78rem; letter-spacing: 0.05em; color: var(--text-muted); display: flex; justify-content: space-between; }
+    .skill-bar { height: 1px; background: var(--border); position: relative; }
+    .skill-fill {
+      position: absolute; top: 0; left: 0; height: 100%;
+      background: linear-gradient(to right, var(--gold-dim), var(--gold));
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .tools-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tool-pill {
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      transition: all 0.3s;
+    }
+    .tool-pill:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ===== CV ===== */
+    .cv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .cv-col h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 300;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline { display: flex; flex-direction: column; gap: 2rem; position: relative; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .timeline-item { padding-left: 1.5rem; position: relative; }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -3px; top: 8px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--gold);
+    }
+    .timeline-period {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.25rem;
+    }
+    .timeline-title { font-weight: 500; margin-bottom: 0.15rem; }
+    .timeline-company { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .timeline-desc { font-size: 0.83rem; color: var(--text-dim); line-height: 1.6; }
+    .cv-download {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      margin-top: 3rem;
+      padding: 0.9rem 2rem;
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      color: var(--gold);
+      font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .cv-download:hover { background: var(--gold); color: #0D0D0B; }
+    .cv-download svg { width: 16px; height: 16px; }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--bg2); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; }
+    .contact-info h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 300;
+      line-height: 1.1; margin-bottom: 1.5rem;
+    }
+    .contact-info h2 em { font-style: italic; color: var(--gold); }
+    .contact-info p { color: var(--text-muted); line-height: 1.8; margin-bottom: 2rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      transition: all 0.3s;
+    }
+    .contact-link:hover { border-color: var(--gold); color: var(--gold); }
+    .contact-link-icon { color: var(--gold-dim); width: 16px; text-align: center; }
+    .contact-link-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; flex: 1; }
+    .contact-link-value { font-size: 0.85rem; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
+    .form-group input, .form-group textarea, .form-group select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--gold-dim);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-success {
+      display: none;
+      padding: 1rem 1.25rem;
+      border: 1px solid rgba(201,169,110,0.3);
+      background: rgba(201,169,110,0.05);
+      border-radius: var(--radius);
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+    .form-success.show { display: block; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: 0.75rem; color: var(--text-dim); letter-spacing: 0.05em; }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { font-size: 0.75rem; color: var(--text-dim); letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      display: flex; align-items: center; gap: 1.5rem;
+      margin-bottom: 5rem;
+    }
+    .divider-line { flex: 1; height: 1px; background: var(--border); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes scrollDown {
+      0%, 100% { transform: scaleY(1); transform-origin: top; }
+      50% { transform: scaleY(0.5); transform-origin: bottom; }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s, transform 0.7s;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .project-card.col-8, .project-card.col-4, .project-card.col-6, .project-card.col-12 { grid-column: span 2; }
+      .about-grid, .cv-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats { display: none; }
+      .modal-meta { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card.col-8, .project-card.col-4, .project-card.col-6, .project-card.col-12 { grid-column: span 1; }
+      section { padding: 5rem 0; }
+      .hero-content { padding-top: 6rem; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header id="site-header">
+    <nav>
+      <a href="#hero" class="nav-logo">KN<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#proyectos" data-i18n="nav.projects">Proyectos</a></li>
+        <li><a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a></li>
+        <li><a href="#cv" data-i18n="nav.cv">CV</a></li>
+        <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button class="btn-icon" id="lang-toggle" aria-label="Change language">EN</button>
+        <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== MOBILE MENU ===== -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+    <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+    <a href="#cv" data-i18n="nav.cv">CV</a>
+    <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="hero-tag-line"></span>
+        <span class="label" data-i18n="hero.available">Disponible para proyectos</span>
+      </div>
+      <h1 class="hero-headline display" data-i18n-html="hero.headline">
+        Diseño que<br><em>comunica,</em><br>experiencias<br>que perduran.
+      </h1>
+      <p class="hero-sub" data-i18n="hero.sub">
+        Diseñador Gráfico &amp; UX/UI con +5 años de experiencia. Creo identidades visuales, interfaces digitales y experiencias de aprendizaje que comunican con precisión y estilo.
+      </p>
+      <div class="hero-ctas">
+        <a href="#proyectos" class="btn-primary" data-i18n="hero.cta1">Ver proyectos →</a>
+        <a href="#contacto" class="btn-outline" data-i18n="hero.cta2">Hablemos</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">5+</div>
+        <div class="hero-stat-label" data-i18n="hero.stat1">Años exp.</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">8+</div>
+        <div class="hero-stat-label" data-i18n="hero.stat2">Empresas</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label" data-i18n="hero.stat3">Dedicación</div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span data-i18n="hero.scroll">Scroll</span>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="proyectos">
+    <div class="container">
+      <div class="divider reveal">
+        <div class="divider-line"></div>
+        <span class="label" data-i18n="projects.label">Trabajo selecto</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="section-header reveal">
+        <h2 data-i18n-html="projects.title">Proyectos <em>destacados</em></h2>
+        <p data-i18n="projects.sub">Una selección de trabajos que reflejan mi proceso y visión de diseño.</p>
+      </div>
+
+      <div class="filters reveal reveal-delay-1">
+        <button class="filter-btn active" data-filter="all" data-i18n="projects.all">Todos</button>
+        <button class="filter-btn" data-filter="branding">Branding</button>
+        <button class="filter-btn" data-filter="uxui">UX/UI</button>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        <!-- Generated by JS from projects data -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECT MODAL ===== -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <div>
+          <div class="project-cat" id="modal-cat"></div>
+        </div>
+        <button class="modal-close" id="modal-close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-image">
+        <button class="modal-img-nav prev hidden" id="img-prev">&#8592;</button>
+        <div class="modal-image-inner" id="modal-icon"></div>
+        <button class="modal-img-nav next hidden" id="img-next">&#8594;</button>
+      </div>
+      <div class="modal-img-counter" id="img-counter"></div>
+      <div class="modal-gallery" id="modal-gallery"></div>
+      <div class="modal-body">
+        <h2 id="modal-title"></h2>
+        <div class="modal-tags" id="modal-tags"></div>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="modal-meta">
+          <div class="modal-meta-item">
+            <label data-i18n="modal.client">Cliente</label>
+            <span id="modal-client"></span>
+          </div>
+          <div class="modal-meta-item">
+            <label data-i18n="modal.year">Año</label>
+            <span id="modal-year"></span>
+          </div>
+          <div class="modal-meta-item">
+            <label data-i18n="modal.role">Rol</label>
+            <span id="modal-role"></span>
+          </div>
+        </div>
+        <!-- Figma prototype link — only shown for UX/UI projects with figmaUrl -->
+        <div class="modal-figma" id="modal-figma" style="display:none;">
+          <span class="modal-figma-label">Prototipo interactivo</span>
+          <a href="#" id="modal-figma-link" target="_blank" rel="noopener" class="modal-figma-link">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M5 5.5A3.5 3.5 0 018.5 2H12v7H8.5A3.5 3.5 0 015 5.5zM12 2h3.5a3.5 3.5 0 110 7H12V2zM12 12.5a3.5 3.5 0 117 0 3.5 3.5 0 01-7 0zM5 19.5A3.5 3.5 0 018.5 16H12v3.5a3.5 3.5 0 01-7 0zM5 12.5A3.5 3.5 0 018.5 9H12v7H8.5A3.5 3.5 0 015 12.5z"/>
+            </svg>
+            Ver prototipo en Figma ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="sobre-mi">
+    <div class="container">
+      <div class="about-grid">
+        <div class="reveal">
+          <div class="about-portrait">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&fit=crop&crop=face"
+              alt="Kevin Navarrete — Diseñador Gráfico & UX/UI"
+              style="width:100%;height:100%;object-fit:cover;object-position:center top;position:absolute;inset:0;"
+            />
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <span class="label" data-i18n="about.label">Sobre mí</span>
+          <div style="height:1rem"></div>
+          <h2 class="about-text" style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:300;line-height:1.15;margin-bottom:1.5rem;">
+            <span data-i18n-html="about.title">Diseño con<br><em style="font-style:italic;color:var(--gold);">propósito</em><br>y alma.</span>
+          </h2>
+          <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1rem;" data-i18n="about.p1">
+            Soy Kevin Navarrete, diseñador gráfico y UX/UI con más de 5 años de experiencia creando identidades visuales, interfaces digitales y materiales e-learning que conectan marcas con sus audiencias.
+          </p>
+          <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1rem;" data-i18n="about.p2">
+            He colaborado con empresas como BlueCaribu, Logyca, Lookers y H2A, liderando desde la conceptualización de sistemas de marca hasta el desarrollo técnico de interfaces con HTML, CSS y Figma. Integro la inteligencia artificial como herramienta estratégica en mi flujo de trabajo.
+          </p>
+          <p style="color:var(--text-muted);line-height:1.8;margin-bottom:2.5rem;" data-i18n="about.p3">
+            Me mueve el reto de transformar contenidos complejos en experiencias visuales claras, atractivas y funcionales. Cada proyecto es una oportunidad de impactar positivamente a las personas.
+          </p>
+
+          <div class="skills-section">
+            <h3 class="serif" data-i18n="about.skills">Habilidades</h3>
+            <div class="skills-grid" id="skills-grid"></div>
+
+            <h3 class="serif" style="margin-top:2rem;margin-bottom:1rem;" data-i18n="about.tools">Herramientas</h3>
+            <div class="tools-grid" id="tools-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CV ===== -->
+  <section id="cv" style="background:var(--bg2);">
+    <div class="container">
+      <div class="divider reveal">
+        <div class="divider-line"></div>
+        <span class="label" data-i18n="cv.label">Trayectoria</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="section-header reveal">
+        <h2 data-i18n-html="cv.title">Experiencia &amp; <em>Formación</em></h2>
+        <p data-i18n="cv.sub">Mi recorrido profesional y académico en diseño y comunicación visual.</p>
+      </div>
+
+      <div class="cv-grid">
+        <div class="reveal">
+          <h3 class="serif" data-i18n="cv.experience">Experiencia</h3>
+          <div class="timeline" id="timeline-exp"></div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <h3 class="serif" data-i18n="cv.education">Formación</h3>
+          <div class="timeline" id="timeline-edu"></div>
+        </div>
+      </div>
+
+      <!-- CERTIFICACIONES -->
+      <div class="certs-section reveal">
+        <h3 class="serif" data-i18n="cv.certs">Certificaciones</h3>
+        <div class="certs-grid" id="certs-grid"></div>
+      </div>
+
+      <div style="text-align:center;margin-top:4rem;" class="reveal">
+        <a href="#" class="cv-download" id="cv-download-btn" data-i18n="cv.download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/>
+          </svg>
+          Descargar CV en PDF
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contacto">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <span class="label" data-i18n="contact.label">Contacto</span>
+          <div style="height:1rem"></div>
+          <h2 class="contact-info" style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:300;line-height:1.1;margin-bottom:1.5rem;">
+            <span data-i18n-html="contact.title">Trabajemos<br>juntos en algo<br><em style="font-style:italic;color:var(--gold);">memorable.</em></span>
+          </h2>
+          <p style="color:var(--text-muted);line-height:1.8;margin-bottom:2rem;" data-i18n="contact.sub">
+            ¿Tienes un proyecto en mente? Me encantaría escucharte. Estoy disponible para proyectos freelance, colaboraciones y consultoría.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:kevinjulian182@gmail.com" class="contact-link">
+              <span class="contact-link-icon">@</span>
+              <span class="contact-link-label" data-i18n="contact.email">Email</span>
+              <span class="contact-link-value">kevinjulian182@gmail.com</span>
+            </a>
+            <a href="tel:+573138089302" class="contact-link">
+              <span class="contact-link-icon">◎</span>
+              <span class="contact-link-label">Teléfono</span>
+              <span class="contact-link-value">+57 313 808 9302</span>
+            </a>
+            <a href="https://www.behance.net/kevinnavarrete1" target="_blank" class="contact-link">
+              <span class="contact-link-icon">◈</span>
+              <span class="contact-link-label">Behance</span>
+              <span class="contact-link-value">behance.net/kevinnavarrete1</span>
+            </a>
+            <a href="https://www.linkedin.com/in/kevin-navarrrete/" target="_blank" class="contact-link">
+              <span class="contact-link-icon">⊞</span>
+              <span class="contact-link-label">LinkedIn</span>
+              <span class="contact-link-value">Kevin Julian Navarrete</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name" data-i18n="contact.name">Nombre</label>
+                <input type="text" id="name" name="name" required placeholder="Tu nombre" />
+              </div>
+              <div class="form-group">
+                <label for="email" data-i18n="contact.email_label">Correo</label>
+                <input type="email" id="email" name="email" required placeholder="tu@email.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject" data-i18n="contact.subject">Servicio de interés</label>
+              <select id="subject" name="subject">
+                <option value="" data-i18n="contact.select">Selecciona un servicio</option>
+                <option value="branding" data-i18n="contact.opt1">Branding / Identidad visual</option>
+                <option value="uxui" data-i18n="contact.opt2">Diseño UX/UI</option>
+                <option value="editorial" data-i18n="contact.opt3">Diseño editorial</option>
+                <option value="social" data-i18n="contact.opt4">Marketing digital / Social</option>
+                <option value="other" data-i18n="contact.opt5">Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message" data-i18n="contact.message">Mensaje</label>
+              <textarea id="message" name="message" rows="5" placeholder="Cuéntame sobre tu proyecto..."></textarea>
+            </div>
+            <div class="form-success" id="form-success" data-i18n="contact.success">
+              ✓ Mensaje enviado. Te contactaré pronto.
+            </div>
+            <button type="submit" class="btn-primary" style="align-self:flex-start;" data-i18n="contact.send">
+              Enviar mensaje →
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-copy">© 2025 Kevin Julian Navarrete Rodríguez · <a href="https://www.linkedin.com/in/kevin-navarrrete/" target="_blank" style="color:var(--gold);opacity:0.7;">LinkedIn</a> · <a href="https://www.behance.net/kevinnavarrete1" target="_blank" style="color:var(--gold);opacity:0.7;">Behance</a></span>
+        <div class="footer-links">
+          <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+          <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+          <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== WHATSAPP BOTÓN FLOTANTE ===== -->
+  <!-- Cambia el número: 573138089302 = +57 313 808 9302 (sin + ni espacios) -->
+  <a href="https://wa.me/573138089302?text=Hola%20Kevin%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20hablar%20contigo%20sobre%20un%20proyecto."
+     target="_blank" rel="noopener" class="whatsapp-btn" aria-label="Chatear por WhatsApp">
+    <span class="whatsapp-tooltip">¡Hablemos por WhatsApp!</span>
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script>
+  /* ============================================================
+     DATA — Edita aquí para personalizar contenido
+  ============================================================ */
+
+  /* PROJECTS
+     Para agregar un proyecto:
+     1. Copia un objeto de la lista
+     2. Cambia todos los campos
+     3. La categoría debe coincidir con los filtros: branding | uxui | editorial | motion
+     4. col: "col-8", "col-4", "col-6", "col-12" controla el tamaño en grid
+  */
+  // ── PROYECTOS reales de Behance ──────────────────────────────
+  // thumb: portada principal
+  // images: galería (hasta ~10). Usa URLs de Unsplash o tus propias imágenes.
+  // figmaUrl: (solo UX/UI) link embed de Figma. Pega aquí tu URL de prototipo.
+  // col: "col-8" | "col-4" | "col-6" | "col-12"
+  const PROJECTS = [
+    {
+      id: 1,
+      title: "Manual de Marca Pineda Martínez Odontología",
+      titleEn: "Brand Manual — Pineda Martínez Dentistry",
+      category: "branding",
+      categoryLabel: "Branding",
+      thumb: "https://mir-s3-cdn-cf.behance.net/projects/404/e5c3be219375339.Y3JvcCw5MjAsNzIwLDE4MCww.jpg",
+      images: [
+        "https://mir-s3-cdn-cf.behance.net/projects/404/e5c3be219375339.Y3JvcCw5MjAsNzIwLDE4MCww.jpg",
+        "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1524234107056-1c1f48f64ab8?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1609921212029-bb5a28e60960?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1572044162444-ad60f128bdea?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=900&q=80&fit=crop"
+      ],
+      description: "Desarrollo del manual de marca completo para una clínica odontológica: logotipo, sistema de color, tipografía, iconografía, aplicaciones en redes sociales y papelería. Proyecto realizado en Adobe Illustrator y Photoshop.",
+      descriptionEn: "Complete brand manual development for a dental clinic: logo, color system, typography, iconography, social media and stationery applications. Project made in Adobe Illustrator and Photoshop.",
+      tags: ["Branding", "Logo Design", "Illustrator", "Visual Identity", "Social Media"],
+      client: "Pineda Martínez Odontología",
+      year: "2025",
+      role: "Diseñador de marca",
+      behanceUrl: "https://www.behance.net/gallery/219375339/Manual-de-Marca-Pineda-Martinez-Odontologia",
+      col: "col-8"
+    },
+    {
+      id: 2,
+      title: "Diseño Página Web Polaris",
+      titleEn: "Polaris Website Design",
+      category: "uxui",
+      categoryLabel: "UX/UI",
+      thumb: "https://mir-s3-cdn-cf.behance.net/projects/404/92a114192686175.Y3JvcCwxMzgwLDEwODAsMjcwLDA.jpg",
+      images: [
+        "https://mir-s3-cdn-cf.behance.net/projects/404/92a114192686175.Y3JvcCwxMzgwLDEwODAsMjcwLDA.jpg",
+        "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80&fit=crop&crop=top",
+        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1545235617-9465d2a55698?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1558655146-d09347e92766?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1512295767273-ac109ac3acfa?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=900&q=80&fit=crop"
+      ],
+      description: "Diseño de página web para la marca Polaris. Concepto visual, wireframes y prototipo de alta fidelidad enfocado en la experiencia del usuario, estructura de contenido y jerarquía visual de marca.",
+      descriptionEn: "Website design for the Polaris brand. Visual concept, wireframes and high-fidelity prototype focused on user experience, content structure and brand visual hierarchy.",
+      tags: ["Web Design", "UX/UI", "Figma", "Prototipado"],
+      client: "Polaris",
+      year: "2024",
+      role: "UX/UI Designer",
+      behanceUrl: "https://www.behance.net/gallery/192686175/Diseno-Pagina-Web-Polaris",
+      // ── Reemplaza esta URL con tu link real de Figma ──────────
+      figmaUrl: "https://www.figma.com/proto/example-polaris",
+      col: "col-4"
+    },
+    {
+      id: 3,
+      title: "App para Adopción de Mascotas",
+      titleEn: "Pet Adoption App",
+      category: "uxui",
+      categoryLabel: "UX/UI",
+      thumb: "https://mir-s3-cdn-cf.behance.net/projects/404/489cf7138433671.Y3JvcCw4MDksNjMyLDAsMA.jpg",
+      images: [
+        "https://mir-s3-cdn-cf.behance.net/projects/404/489cf7138433671.Y3JvcCw4MDksNjMyLDAsMA.jpg",
+        "https://images.unsplash.com/photo-1601758174493-84ccc3bc8b1a?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1560743641-3914f2c45636?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1534361960057-19f073728dd3?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1541364983171-a8ba01e95cfc?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=900&q=80&fit=crop"
+      ],
+      description: "Diseño de aplicación móvil para adopción de mascotas. Investigación de usuarios, arquitectura de información, flujos de navegación y prototipo de alta fidelidad en Figma. Proyecto con 175 visualizaciones en Behance.",
+      descriptionEn: "Mobile app design for pet adoption. User research, information architecture, navigation flows and high-fidelity prototype in Figma. Behance project with 175 views.",
+      tags: ["Mobile Design", "Figma", "UX Research", "Prototipado"],
+      client: "Proyecto personal",
+      year: "2022",
+      role: "UX/UI Designer",
+      behanceUrl: "https://www.behance.net/gallery/138433671/App-para-Adopcion-de-Mascotas",
+      figmaUrl: "https://www.figma.com/proto/example-mascotas",
+      col: "col-4"
+    },
+    {
+      id: 4,
+      title: "Material de Diseño en Logyca",
+      titleEn: "Design Material at Logyca",
+      category: "branding",
+      categoryLabel: "Branding",
+      thumb: "https://mir-s3-cdn-cf.behance.net/projects/404/3bfd48192692797.Y3JvcCw4MDgsNjMyLDAsMA.jpg",
+      images: [
+        "https://mir-s3-cdn-cf.behance.net/projects/404/3bfd48192692797.Y3JvcCw4MDgsNjMyLDAsMA.jpg",
+        "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1553028826-f4804a6dba3b?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=900&q=80&fit=crop"
+      ],
+      description: "Lideré la creación y el despliegue de la identidad visual para canales digitales, incluyendo redes sociales, campañas de email marketing y el diseño estratégico de landing pages. Mi gestión se centró en el desarrollo de piezas gráficas de alto impacto bajo estándares corporativos rigurosos, garantizando una estética profesional en cada punto de contacto. Logré potenciar la presencia digital de la marca mediante soluciones visuales atractivas que equilibraron la funcionalidad con una comunicación visual efectiva.",
+      descriptionEn: "Led the creation and deployment of visual identity for digital channels, including social media, email marketing campaigns and strategic landing page design. Focused on developing high-impact graphic pieces under rigorous corporate standards, ensuring professional aesthetics at every touchpoint.",
+      tags: ["Illustrator", "Social Media", "Email Marketing", "Landing Pages"],
+      client: "Logyca",
+      year: "2022",
+      role: "Diseñador Gráfico",
+      behanceUrl: "https://www.behance.net/gallery/192692797/Material-de-Diseno-en-Logyca",
+      col: "col-4"
+    },
+    {
+      id: 5,
+      title: "Rediseño Página Web Colegio Virtual",
+      titleEn: "Virtual School Website Redesign",
+      category: "uxui",
+      categoryLabel: "UX/UI",
+      thumb: "https://mir-s3-cdn-cf.behance.net/projects/404/81f5be141231141.Y3JvcCwxMDA3LDc4OCwxOTcsMA.jpg",
+      images: [
+        "https://mir-s3-cdn-cf.behance.net/projects/404/81f5be141231141.Y3JvcCwxMDA3LDc4OCwxOTcsMA.jpg",
+        "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=900&q=80&fit=crop"
+      ],
+      description: "Análisis de experiencia de usuario e implementación de rediseño completo para la plataforma web de un colegio virtual. Identificación de puntos de dolor, propuesta de nueva arquitectura de información y prototipado de alta fidelidad para mejorar la navegación y accesibilidad del sitio.",
+      descriptionEn: "User experience analysis and complete redesign implementation for a virtual school web platform. Pain point identification, new information architecture proposal and high-fidelity prototyping to improve site navigation and accessibility.",
+      tags: ["UX Research", "Web Design", "Rediseño", "Figma"],
+      client: "Colegio Virtual",
+      year: "2022",
+      role: "UX/UI Designer",
+      behanceUrl: "https://www.behance.net/gallery/141231141/Rediseno-Pagina-Web-Colegio-Virtual",
+      figmaUrl: "https://www.figma.com/proto/example-colegio",
+      col: "col-6"
+    },
+    {
+      id: 6,
+      title: "Prototipo — App Renta de Autos",
+      titleEn: "Prototype — Car Rental App",
+      category: "uxui",
+      categoryLabel: "UX/UI",
+      thumb: "https://mir-s3-cdn-cf.behance.net/projects/404/2f2016139346567.Y3JvcCw5MjAsNzIwLDE4MCww.jpg",
+      images: [
+        "https://mir-s3-cdn-cf.behance.net/projects/404/2f2016139346567.Y3JvcCw5MjAsNzIwLDE4MCww.jpg",
+        "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1571894615090-6abe8f3da6c9?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?w=900&q=80&fit=crop"
+      ],
+      description: "Prototipo de concepto para aplicación móvil de renta de autos. Flujos completos de usuario: búsqueda, selección de vehículo, reserva y pago. Diseño centrado en la simplicidad del proceso y la confianza del usuario en la transacción.",
+      descriptionEn: "Concept prototype for a car rental mobile app. Complete user flows: search, vehicle selection, booking and payment. Design centered on process simplicity and user trust in the transaction.",
+      tags: ["Mobile Design", "Figma", "Prototipado", "UX"],
+      client: "Proyecto de concepto",
+      year: "2022",
+      role: "UX/UI Designer",
+      behanceUrl: "https://www.behance.net/gallery/139346567/Prototipo-concepto-de-app-para-renta-de-autos",
+      figmaUrl: "https://www.figma.com/proto/example-autos",
+      col: "col-4"
+    },
+    {
+      id: 7,
+      title: "Prototipo Landing Page Red 5G",
+      titleEn: "5G Network Landing Page Prototype",
+      category: "uxui",
+      categoryLabel: "UX/UI",
+      thumb: "https://mir-s3-cdn-cf.behance.net/projects/404/53a58c142442963.Y3JvcCwxMjkyLDEwMTAsMCwzNQ.jpg",
+      images: [
+        "https://mir-s3-cdn-cf.behance.net/projects/404/53a58c142442963.Y3JvcCwxMjkyLDEwMTAsMCwzNQ.jpg",
+        "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1487088678257-3a541e6e3922?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1470813740244-df37b8c1edcb?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1601574968106-b312ac309953?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=900&q=80&fit=crop"
+      ],
+      description: "Prototipo de concepto para landing page de servicio de Red 5G. Diseño de interfaz moderna y tecnológica, con énfasis en la jerarquía de información, llamadas a la acción y una estética que transmite innovación y velocidad.",
+      descriptionEn: "Concept prototype for a 5G Network service landing page. Modern and technological interface design, with emphasis on information hierarchy, calls to action and an aesthetic that conveys innovation and speed.",
+      tags: ["Landing Page", "Web Design", "Figma", "UI"],
+      client: "Proyecto de concepto",
+      year: "2022",
+      role: "UX/UI Designer",
+      behanceUrl: "https://www.behance.net/gallery/142442963/Prototipo-Landing-Page-Red5G-concepto",
+      figmaUrl: "https://www.figma.com/proto/example-5g",
+      col: "col-4"
+    },
+    {
+      id: 8,
+      title: "Linio — Piezas Promocionales",
+      titleEn: "Linio — Promotional Pieces",
+      category: "branding",
+      categoryLabel: "Branding",
+      thumb: "https://mir-s3-cdn-cf.behance.net/projects/404/29e670192686691.Y3JvcCw4OTEsNjk3LDk5LDA.jpg",
+      images: [
+        "https://mir-s3-cdn-cf.behance.net/projects/404/29e670192686691.Y3JvcCw4OTEsNjk3LDk5LDA.jpg",
+        "https://images.unsplash.com/photo-1607082349566-187342175e2f?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1557804483-ef3ae78eca57?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1523474253046-8cd2748b5fd2?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=900&q=80&fit=crop"
+      ],
+      description: "Diseño de piezas promocionales y publicitarias para Linio. Banners digitales, creatividades para redes sociales y materiales de campaña manteniendo coherencia con los estándares visuales de la marca.",
+      descriptionEn: "Design of promotional and advertising pieces for Linio. Digital banners, social media creatives and campaign materials maintaining consistency with the brand's visual standards.",
+      tags: ["Diseño publicitario", "Social Media", "Banners", "Illustrator"],
+      client: "Linio",
+      year: "2024",
+      role: "Diseñador Gráfico",
+      behanceUrl: "https://www.behance.net/gallery/192686691/Linio-Piezas-Promocionales",
+      col: "col-4"
+    },
+    {
+      id: 9,
+      title: "Campaña Redes Sociales Yanbal",
+      titleEn: "Yanbal Social Media Campaign",
+      category: "branding",
+      categoryLabel: "Branding",
+      thumb: "https://mir-s3-cdn-cf.behance.net/projects/404/35ed5b137863125.Y3JvcCwzNDY4LDI3MTMsNjAwOSww.jpg",
+      images: [
+        "https://mir-s3-cdn-cf.behance.net/projects/404/35ed5b137863125.Y3JvcCwzNDY4LDI3MTMsNjAwOSww.jpg",
+        "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1512207736890-6ffed8a84e8d?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1583209814683-c023dd293cc6?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1515688594390-b649af70d282?w=900&q=80&fit=crop"
+      ],
+      description: "Concepto de campaña para redes sociales de Yanbal. Desarrollo de línea gráfica, sistema de piezas para distintos formatos digitales y propuesta de storytelling visual coherente con la identidad de la marca de cosméticos y joyería.",
+      descriptionEn: "Campaign concept for Yanbal social media. Development of graphic line, pieces system for different digital formats and visual storytelling proposal consistent with the cosmetics and jewelry brand identity.",
+      tags: ["Social Media", "Campaña digital", "Branding", "Illustrator"],
+      client: "Yanbal",
+      year: "2022",
+      role: "Diseñador Gráfico",
+      behanceUrl: "https://www.behance.net/gallery/137863125/Concepto-Campana-de-Redes-Sociales-Yanbal",
+      col: "col-6"
+    },
+    {
+      id: 10,
+      title: "Prototipo Renovación App Picap",
+      titleEn: "Picap App Renewal Prototype",
+      category: "uxui",
+      categoryLabel: "UX/UI",
+      thumb: "https://mir-s3-cdn-cf.behance.net/projects/404/748a54140713837.Y3JvcCw5NjksNzU4LDIwNCww.jpg",
+      images: [
+        "https://mir-s3-cdn-cf.behance.net/projects/404/748a54140713837.Y3JvcCw5NjksNzU4LDIwNCww.jpg",
+        "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1573867639040-6dd25fa5f597?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1526045612212-70caf35c14df?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1547592180-85f173990554?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1453728013993-6d66e9c9123a?w=900&q=80&fit=crop"
+      ],
+      description: "Concepto de renovación de la aplicación móvil de Picap, plataforma de movilidad urbana en moto. Análisis de la app actual, identificación de oportunidades de mejora en UX y propuesta de rediseño de flujos principales con prototipo de alta fidelidad.",
+      descriptionEn: "Renewal concept for Picap's mobile app, an urban motorcycle mobility platform. Analysis of the current app, UX improvement opportunity identification and high-fidelity prototype redesign proposal for main flows.",
+      tags: ["Mobile Design", "Figma", "UX Research", "Rediseño"],
+      client: "Picap (concepto)",
+      year: "2022",
+      role: "UX/UI Designer",
+      behanceUrl: "https://www.behance.net/gallery/140713837/Prototipo-concepto-de-renovacion-app-picap",
+      figmaUrl: "https://www.figma.com/proto/example-picap",
+      col: "col-4"
+    },
+    {
+      id: 11,
+      title: "Flyer Promocional Jenesano Boyacá",
+      titleEn: "Jenesano Boyacá Promotional Flyer",
+      category: "branding",
+      categoryLabel: "Branding",
+      thumb: "https://mir-s3-cdn-cf.behance.net/projects/404/bc0cd9137862597.Y3JvcCw4MDgsNjMyLDAsMA.jpg",
+      images: [
+        "https://mir-s3-cdn-cf.behance.net/projects/404/bc0cd9137862597.Y3JvcCw4MDgsNjMyLDAsMA.jpg",
+        "https://images.unsplash.com/photo-1558618047-f4e60cef41b2?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1504309092620-4d0ec726efa4?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1540202404-a2f29016b523?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=900&q=80&fit=crop"
+      ],
+      description: "Diseño de flyer promocional para el municipio de Jenesano, Boyacá. Pieza publicitaria orientada al turismo local con identidad visual que resalta la cultura y el atractivo natural de la región.",
+      descriptionEn: "Promotional flyer design for the municipality of Jenesano, Boyacá. Advertising piece oriented to local tourism with visual identity that highlights the culture and natural appeal of the region.",
+      tags: ["Diseño editorial", "Turismo", "Illustrator", "Impresión"],
+      client: "Jenesano, Boyacá",
+      year: "2022",
+      role: "Diseñador Gráfico",
+      behanceUrl: "https://www.behance.net/gallery/137862597/Flyer-Promocional-Jenesano-Boyaca",
+      col: "col-4"
+    },
+    {
+      id: 12,
+      title: "Concepto Ambientador Chocolatina JET",
+      titleEn: "Chocolatina JET Air Freshener Concept",
+      category: "branding",
+      categoryLabel: "Branding",
+      thumb: "https://mir-s3-cdn-cf.behance.net/projects/404/c8d902137862461.Y3JvcCwxMDg0LDg0NywwLDExNQ.jpg",
+      images: [
+        "https://mir-s3-cdn-cf.behance.net/projects/404/c8d902137862461.Y3JvcCwxMDg0LDg0NywwLDExNQ.jpg",
+        "https://images.unsplash.com/photo-1548907040-4baa42d10919?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1511381939415-e44f8d4e6a08?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1582095133179-bfd08e2fb6b8?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1559181567-c3190958d982?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1563262924-641a8b3d397f?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1512054502232-10a0a035d672?w=900&q=80&fit=crop",
+        "https://images.unsplash.com/photo-1527515637462-cff94edd56f9?w=900&q=80&fit=crop"
+      ],
+      description: "Concepto creativo de producto: ambientador con olor a Chocolatina JET, icónica marca colombiana. Diseño de empaque, identidad del producto y presentación visual del concepto. 130 visualizaciones en Behance.",
+      descriptionEn: "Creative product concept: air freshener with Chocolatina JET scent, iconic Colombian brand. Package design, product identity and visual concept presentation. 130 views on Behance.",
+      tags: ["Packaging", "Branding", "Concepto creativo", "Illustrator"],
+      client: "Proyecto de concepto",
+      year: "2022",
+      role: "Diseñador Gráfico",
+      behanceUrl: "https://www.behance.net/gallery/137862461/Concepto-ambientador-olor-a-chocolatina-JET",
+      col: "col-4"
+    }
+  ];
+
+  const SKILLS = [
+    { name: "Diseño Gráfico", level: 92 },
+    { name: "UX/UI Design", level: 88 },
+    { name: "Figma", level: 90 },
+    { name: "HTML & CSS / Sass", level: 80 },
+    { name: "Branding & Identidad", level: 88 },
+    { name: "E-learning / Articulate", level: 78 }
+  ];
+
+  const TOOLS = ["Figma","Adobe Illustrator","Photoshop","Adobe XD","InDesign","Corel Draw","After Effects","Premiere","Articulate Storyline","HTML","CSS","Sass","Webflow","IA (integración)"];
+
+  // ── EXPERIENCIA: descripciones completas del CV, sin resumir ──
+  const EXPERIENCE = [
+    {
+      period: "Mayo 2025 — Actualidad",
+      title: "Diseñador Gráfico & Diseñador Web UX/UI",
+      company: "H2A",
+      desc: "Especialista en el diseño y estructuración de experiencias de aprendizaje virtual e inducciones corporativas, transformando contenidos complejos en materiales interactivos y visualmente atractivos. Responsable de la creación de piezas de marketing educativo (banners, mailing y redes sociales) en Adobe Illustrator, complementando esta labor con la maquetación de interfaces web mediante HTML y CSS. Integro herramientas de IA para optimizar los flujos de trabajo, logrando productos digitales innovadores que combinan la pedagogía visual con una implementación técnica eficiente y moderna."
+    },
+    {
+      period: "Oct 2022 — Mayo 2025",
+      title: "Diseñador Web UX/UI",
+      company: "BlueCaribu",
+      desc: "Lideré la conceptualización y arquitectura de interfaces mediante el uso de Figma para la creación de prototipos de alta fidelidad. Ejecuté la maquetación técnica utilizando HTML y CSS (Sass), logrando optimizar la escalabilidad y el rendimiento de las plataformas internas de la compañía. Mi flujo de trabajo integró la IA como una herramienta estratégica para la generación de código eficiente y la aceleración de los ciclos de desarrollo, enfocándome siempre en la mejora continua de la experiencia de usuario para entregar productos digitales intuitivos y técnicamente robustos."
+    },
+    {
+      period: "Jun 2023 — Dic 2023",
+      title: "Diseñador Gráfico & Diseñador Web UX/UI",
+      company: "Lookers",
+      desc: "En Lookers, colaboraba estrechamente con diversos clientes de la empresa, desempeñando un papel clave en el diseño de elementos para redes sociales, campañas de mail marketing, banners web y la edición de videos. Además, llevaba a cabo análisis de experiencia de usuario y diseño de interfaz de usuario en las páginas de los clientes. Basándome en los resultados de estos análisis, implementaba rediseños que mejoraban significativamente la experiencia del usuario en dichas páginas."
+    },
+    {
+      period: "May 2022 — Dic 2022",
+      title: "Diseñador Gráfico",
+      company: "Logyca",
+      desc: "Lideré la creación y el despliegue de la identidad visual para canales digitales, incluyendo redes sociales, campañas de email marketing y el diseño estratégico de landing pages. Mi gestión se centró en el desarrollo de piezas gráficas de alto impacto bajo estándares corporativos rigurosos, garantizando una estética profesional en cada punto de contacto. Logré potenciar la presencia digital de la marca mediante soluciones visuales atractivas que equilibraron la funcionalidad con una comunicación visual efectiva."
+    },
+    {
+      period: "May 2022 — Sep 2022",
+      title: "Diseñador Web UX/UI",
+      company: "Adasoft",
+      desc: "Desarrollé prototipos de alta fidelidad mediante el uso avanzado de Figma y Webflow, traduciendo historias de usuario en interfaces funcionales y centradas en el humano. Ejecuté metodologías de investigación para identificar con precisión necesidades de información y puntos de dolor, transformando estos hallazgos en soluciones de diseño validadas que aseguraron la alineación entre los requerimientos técnicos y las expectativas reales de los usuarios finales."
+    },
+    {
+      period: "Jun 2021 — May 2022",
+      title: "Diseñador Gráfico",
+      company: "Tech Education S.A.",
+      desc: "Me desempeñé como diseñador de material e-learning utilizando el programa Articulate Storyline. Mi labor consistió en la creación de presentaciones de masters universitarios que incorporaban gráficos interactivos, actividades, videos e imágenes, centrándome especialmente en la experiencia del estudiante. Mi objetivo era desarrollar contenido interactivo e intuitivo que optimizara el proceso de aprendizaje."
+    },
+    {
+      period: "Feb 2021 — Mar 2022",
+      title: "Diseñador Gráfico",
+      company: "Lujos la Gran Colombia",
+      desc: "Me desempeñé como diseñador, especializándome en la creación de diseños a gran formato, que abarcaban desde vallas publicitarias hasta banners y diversas formas de publicidad. Además, tuve la responsabilidad de diseñar avisos reglamentarios y llevar a cabo proyectos de decoración de interiores utilizando vinilo y frost."
+    },
+    {
+      period: "Oct 2020 — Feb 2021",
+      title: "Diseñador Gráfico & Community Manager",
+      company: "Agencia Item",
+      desc: "Llevé a cabo estrategias publicitarias en Facebook Business y gestionando la interacción con los seguidores. Mi responsabilidad incluyó la ejecución de marketing de contenido, así como el diseño de materiales a gran formato, tarjetas de presentación, folletos y banners publicitarios."
+    }
+  ];
+
+  const EDUCATION = [
+    {
+      period: "2020 — 2022",
+      title: "Tecnología en Producción Gráfica para Medios Publicitarios",
+      company: "Politécnico Santa Fe de Bogotá",
+      desc: "Tecnología en producción gráfica para medios publicitarios. Formación integral en comunicación visual, diseño editorial, producción de medios impresos y digitales."
+    },
+    {
+      period: "2018 — 2019",
+      title: "Técnico en Sistemas",
+      company: "SENA",
+      desc: "Formación técnica en sistemas computacionales, base tecnológica que complementa la visión técnica aplicada al desarrollo y maquetación de interfaces digitales."
+    }
+  ];
+
+  // ── CERTIFICACIONES ──────────────────────────────────────────
+  // Para agregar: { name, platform, year }
+  const CERTIFICATIONS = [
+    { name: "Diseño UX/UI + Figma", platform: "Udemy", year: "2023" },
+    { name: "Diseño UI con Figma", platform: "Udemy", year: "2023" },
+    { name: "Adobe XD: Prototipos Profesionales", platform: "Udemy", year: "2022" },
+    { name: "Introducción a Figma", platform: "Udemy", year: "2022" },
+    { name: "Certificado en Desarrollo Web HTML y CSS", platform: "Udemy", year: "2022" },
+    { name: "Técnicas avanzadas de styling: Sass y SCSS", platform: "Crehana", year: "2022" },
+    { name: "Fundamentos de Marketing Digital", platform: "Google Activate", year: "2021" }
+  ];
+
+  /* TRANSLATIONS */
+  const i18n = {
+    es: {
+      "nav.projects": "Proyectos",
+      "nav.about": "Sobre mí",
+      "nav.cv": "CV",
+      "nav.contact": "Contacto",
+      "hero.available": "Disponible para proyectos",
+      "hero.headline": "Diseño que<br><em>conecta,</em><br>interfaces<br>que inspiran.",
+      "hero.sub": "Diseñador Gráfico & UX/UI con +5 años de experiencia. Creo identidades visuales, interfaces digitales y experiencias de aprendizaje que comunican con precisión y estilo.",
+      "hero.cta1": "Ver proyectos →",
+      "hero.cta2": "Hablemos",
+      "hero.stat1": "Años exp.",
+      "hero.stat2": "Proyectos",
+      "hero.stat3": "Dedicación",
+      "hero.scroll": "Scroll",
+      "projects.label": "Trabajo selecto",
+      "projects.title": "Proyectos <em>destacados</em>",
+      "projects.sub": "Una selección de trabajos que reflejan mi proceso y visión de diseño.",
+      "projects.all": "Todos",
+      "about.label": "Sobre mí",
+      "about.title": "Diseño con<br><em>propósito</em><br>y alma.",
+      "about.p1": "Soy Kevin Navarrete, diseñador gráfico y UX/UI con más de 5 años de experiencia creando identidades visuales, interfaces digitales y materiales e-learning que conectan marcas con sus audiencias.",
+      "about.p2": "He colaborado con empresas como BlueCaribu, Logyca, Lookers y H2A, liderando desde la conceptualización de sistemas de marca hasta el desarrollo técnico de interfaces con HTML, CSS y Figma. Integro la inteligencia artificial como herramienta estratégica en mi flujo de trabajo.",
+      "about.p3": "Me mueve el reto de transformar contenidos complejos en experiencias visuales claras, atractivas y funcionales. Cada proyecto es una oportunidad de impactar positivamente a las personas.",
+      "about.skills": "Habilidades",
+      "about.tools": "Herramientas",
+      "cv.label": "Trayectoria",
+      "cv.title": "Experiencia & <em>Formación</em>",
+      "cv.sub": "Mi recorrido profesional y académico en diseño y comunicación visual.",
+      "cv.experience": "Experiencia",
+      "cv.education": "Formación",
+      "cv.certs": "Certificaciones",
+      "cv.download": "Descargar CV en PDF",
+      "contact.label": "Contacto",
+      "contact.title": "Trabajemos<br>juntos en algo<br><em>memorable.</em>",
+      "contact.sub": "¿Tienes un proyecto en mente? Me encantaría escucharte. Estoy disponible para proyectos freelance, colaboraciones y consultoría.",
+      "contact.email": "Email",
+      "contact.name": "Nombre",
+      "contact.email_label": "Correo",
+      "contact.subject": "Servicio de interés",
+      "contact.select": "Selecciona un servicio",
+      "contact.opt1": "Branding / Identidad visual",
+      "contact.opt2": "Diseño UX/UI",
+      "contact.opt3": "Diseño editorial",
+      "contact.opt4": "Marketing digital / Social",
+      "contact.opt5": "Otro",
+      "contact.message": "Mensaje",
+      "contact.success": "✓ Mensaje enviado. Te contactaré pronto.",
+      "contact.send": "Enviar mensaje →",
+      "modal.client": "Cliente",
+      "modal.year": "Año",
+      "modal.role": "Rol",
+      "footer.rights": "Todos los derechos reservados."
+    },
+    en: {
+      "nav.projects": "Projects",
+      "nav.about": "About",
+      "nav.cv": "CV",
+      "nav.contact": "Contact",
+      "hero.available": "Available for projects",
+      "hero.headline": "Design that<br><em>connects,</em><br>interfaces<br>that inspire.",
+      "hero.sub": "Graphic & UX/UI Designer with 5+ years of experience. I create visual identities, digital interfaces and learning experiences that communicate with precision and style.",
+      "hero.cta1": "View projects →",
+      "hero.cta2": "Let's talk",
+      "hero.stat1": "Years exp.",
+      "hero.stat2": "Projects",
+      "hero.stat3": "Satisfaction",
+      "hero.scroll": "Scroll",
+      "projects.label": "Selected work",
+      "projects.title": "Featured <em>projects</em>",
+      "projects.sub": "A selection of work that reflects my design process and vision.",
+      "projects.all": "All",
+      "about.label": "About me",
+      "about.title": "Design with<br><em>purpose</em><br>and soul.",
+      "about.p1": "I'm Kevin Navarrete, a Graphic & UX/UI designer with 5+ years of experience creating visual identities, digital interfaces and e-learning materials that connect brands with their audiences.",
+      "about.p2": "I've collaborated with companies like BlueCaribu, Logyca, Lookers and H2A, leading everything from brand system conceptualization to technical interface development with HTML, CSS and Figma. I integrate AI as a strategic tool in my workflow.",
+      "about.p3": "I'm driven by the challenge of transforming complex content into clear, attractive and functional visual experiences. Every project is an opportunity to make a positive impact.",
+      "about.skills": "Skills",
+      "about.tools": "Tools",
+      "cv.label": "Journey",
+      "cv.title": "Experience & <em>Education</em>",
+      "cv.sub": "My professional and academic journey in design and visual communication.",
+      "cv.experience": "Experience",
+      "cv.education": "Education",
+      "cv.certs": "Certifications",
+      "cv.download": "Download CV as PDF",
+      "contact.label": "Contact",
+      "contact.title": "Let's work<br>on something<br><em>memorable.</em>",
+      "contact.sub": "Have a project in mind? I'd love to hear about it. Available for freelance projects, collaborations and consulting.",
+      "contact.email": "Email",
+      "contact.name": "Name",
+      "contact.email_label": "Email",
+      "contact.subject": "Service of interest",
+      "contact.select": "Select a service",
+      "contact.opt1": "Branding / Visual identity",
+      "contact.opt2": "UX/UI Design",
+      "contact.opt3": "Editorial design",
+      "contact.opt4": "Digital marketing / Social",
+      "contact.opt5": "Other",
+      "contact.message": "Message",
+      "contact.success": "✓ Message sent. I'll reach out soon.",
+      "contact.send": "Send message →",
+      "modal.client": "Client",
+      "modal.year": "Year",
+      "modal.role": "Role",
+      "footer.rights": "All rights reserved."
+    }
+  };
+
+  /* ============================================================
+     RENDER FUNCTIONS
+  ============================================================ */
+
+  let currentLang = 'es';
+  let currentFilter = 'all';
+
+  function renderProjects(filter = 'all') {
+    const grid = document.getElementById('projects-grid');
+    grid.innerHTML = '';
+    PROJECTS.forEach((p) => {
+      const visible = filter === 'all' || p.category === filter;
+      const card = document.createElement('div');
+      card.className = `project-card ${p.col}${visible ? '' : ' hidden'}`;
+      const thumbHtml = p.thumb
+        ? `<img src="${p.thumb}" class="project-thumb-img" alt="${p.title}" loading="lazy" />`
+        : `<div class="project-thumb-placeholder" style="background:${p.color||'#1A1A17'}">${p.icon||'◈'}</div>`;
+      card.innerHTML = `
+        <div class="project-thumb">
+          ${thumbHtml}
+          <div class="project-overlay">
+            <span class="project-overlay-link">Ver proyecto →</span>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-cat">${p.categoryLabel}</div>
+          <div class="project-title">${currentLang === 'en' && p.titleEn ? p.titleEn : p.title}</div>
+          <div class="project-desc">${(currentLang === 'en' && p.descriptionEn ? p.descriptionEn : p.description).slice(0,110)+'...'}</div>
+        </div>
+      `;
+      card.addEventListener('click', () => openModal(p));
+      grid.appendChild(card);
+    });
   }
-}
-```
 
-### 2. Agregar/editar proyectos
-Edita el array `PROJECTS` en el script:
-```js
-const PROJECTS = [
-  {
-    id: 7,                          // ID único
-    title: "Mi Nuevo Proyecto",     // Título en español
-    titleEn: "My New Project",      // Título en inglés
-    category: "branding",           // branding | uxui | editorial | motion
-    categoryLabel: "Branding",      // Texto del badge
-    icon: "◈",                     // Símbolo decorativo
-    color: "#1A150D",              // Color de fondo del thumbnail
-    description: "Descripción...", // Descripción en español
-    descriptionEn: "Description...", // Descripción en inglés
-    tags: ["Tag1", "Tag2"],        // Etiquetas del modal
-    client: "Cliente",             // Nombre del cliente
-    year: "2025",                  // Año
-    role: "Diseñador",             // Tu rol en el proyecto
-    col: "col-6"                   // col-4 | col-6 | col-8 | col-12
+  // ── Gallery state ────────────────────────────────────────────
+  let galleryImages = [];
+  let galleryIndex = 0;
+
+  function setGalleryImage(idx) {
+    galleryIndex = idx;
+    const imgInner = document.getElementById('modal-icon');
+    const counter = document.getElementById('img-counter');
+    const galleryEl = document.getElementById('modal-gallery');
+    const prevBtn = document.getElementById('img-prev');
+    const nextBtn = document.getElementById('img-next');
+    const src = galleryImages[idx];
+    imgInner.innerHTML = `<img src="${src}" style="width:100%;height:100%;object-fit:cover;" alt="Imagen ${idx+1}" loading="lazy" />`;
+    counter.textContent = galleryImages.length > 1 ? `${idx + 1} / ${galleryImages.length}` : '';
+    prevBtn.classList.toggle('hidden', galleryImages.length <= 1);
+    nextBtn.classList.toggle('hidden', galleryImages.length <= 1);
+    galleryEl.querySelectorAll('.modal-gallery-thumb').forEach((t, i) => {
+      t.classList.toggle('active', i === idx);
+    });
   }
-];
-```
 
-**Tip para imágenes reales:** Reemplaza el `<div class="project-thumb-placeholder">` con `<img src="img/proyecto.jpg" class="project-thumb-img" alt="Proyecto">` dentro de `.project-thumb`.
+  function openModal(p) {
+    const lang = currentLang;
+    document.getElementById('modal-cat').textContent = p.categoryLabel;
+    document.getElementById('modal-title').textContent = lang === 'en' && p.titleEn ? p.titleEn : p.title;
 
-### 3. Cambiar foto de perfil
-En la sección About, reemplaza:
-```html
-<div class="about-portrait-inner">K</div>
-```
-por:
-```html
-<img src="img/foto.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Kevin">
-```
+    // Build image list: extra images first, then thumbnail
+    galleryImages = [];
+    if (p.images && p.images.length) {
+      galleryImages = [...p.images];
+    } else if (p.thumb) {
+      galleryImages = [p.thumb];
+    }
 
-### 4. Editar habilidades
-```js
-const SKILLS = [
-  { name: "Diseño Gráfico", level: 90 }, // level: 0-100
-  // ...
-];
-```
+    // Render gallery thumbnails
+    const galleryEl = document.getElementById('modal-gallery');
+    if (galleryImages.length > 1) {
+      galleryEl.innerHTML = galleryImages.map((src, i) =>
+        `<div class="modal-gallery-thumb${i===0?' active':''}" data-idx="${i}">
+          <img src="${src}" alt="Vista ${i+1}" loading="lazy" />
+        </div>`
+      ).join('');
+      galleryEl.style.marginTop = '0.75rem';
+      galleryEl.querySelectorAll('.modal-gallery-thumb').forEach(thumb => {
+        thumb.addEventListener('click', () => setGalleryImage(parseInt(thumb.dataset.idx)));
+      });
+    } else {
+      galleryEl.innerHTML = '';
+      galleryEl.style.marginTop = '0';
+    }
 
-### 5. Editar herramientas
-```js
-const TOOLS = ["Figma", "Illustrator", "Photoshop", ...];
-```
+    // Show first image
+    if (galleryImages.length) {
+      setGalleryImage(0);
+    } else {
+      document.getElementById('modal-icon').innerHTML = '';
+      document.getElementById('modal-icon').style.background = p.color || '#1A1A17';
+      document.getElementById('modal-icon').textContent = p.icon || '◈';
+      document.getElementById('img-counter').textContent = '';
+    }
 
-### 6. Editar CV (experiencia y formación)
-```js
-const EXPERIENCE = [
-  {
-    period: "2024 — Presente",
-    title: "Tu cargo",
-    company: "Empresa, Ciudad",
-    desc: "Descripción de lo que hiciste."
+    document.getElementById('modal-desc').textContent = lang === 'en' && p.descriptionEn ? p.descriptionEn : p.description;
+    document.getElementById('modal-client').textContent = p.client;
+    document.getElementById('modal-year').textContent = p.year;
+    document.getElementById('modal-role').textContent = p.role;
+    const tagsEl = document.getElementById('modal-tags');
+    let tagsHtml = p.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+    if (p.behanceUrl) {
+      tagsHtml += `<a href="${p.behanceUrl}" target="_blank" class="modal-tag" style="border-color:var(--gold);color:var(--gold);">Ver en Behance ↗</a>`;
+    }
+    tagsEl.innerHTML = tagsHtml;
+
+    // Figma prototype block — only for UX/UI projects with figmaUrl defined
+    const figmaBlock = document.getElementById('modal-figma');
+    const figmaLink = document.getElementById('modal-figma-link');
+    if (p.figmaUrl && p.figmaUrl.includes('figma.com/proto/') && !p.figmaUrl.includes('example')) {
+      figmaLink.href = p.figmaUrl;
+      figmaBlock.style.display = 'block';
+    } else {
+      figmaBlock.style.display = 'none';
+    }
+
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
   }
-];
-const EDUCATION = [ /* misma estructura */ ];
-```
 
-### 7. Activar descarga del CV en PDF
-Reemplaza el handler del botón:
-```js
-document.getElementById('cv-download-btn').addEventListener('click', e => {
-  e.preventDefault();
-  window.open('cv/kevin-cv.pdf', '_blank'); // Pon tu PDF en la carpeta cv/
-});
-```
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
 
-### 8. Conectar formulario de contacto (real)
-Integra con [Formspree](https://formspree.io) (gratis):
-1. Crea cuenta en formspree.io
-2. Obtén tu endpoint (ej: `https://formspree.io/f/xabc123`)
-3. Cambia el handler del form:
-```js
-document.getElementById('contact-form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const formData = new FormData(e.target);
-  await fetch('https://formspree.io/f/TU_ID', {
-    method: 'POST',
-    body: formData,
-    headers: { 'Accept': 'application/json' }
+  function renderSkills() {
+    const grid = document.getElementById('skills-grid');
+    grid.innerHTML = SKILLS.map(s => `
+      <div class="skill-item">
+        <div class="skill-name"><span>${s.name}</span><span>${s.level}%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-level="${s.level}"></div></div>
+      </div>
+    `).join('');
+  }
+
+  function renderTools() {
+    const grid = document.getElementById('tools-grid');
+    grid.innerHTML = TOOLS.map(t => `<span class="tool-pill">${t}</span>`).join('');
+  }
+
+  function renderTimeline(id, items) {
+    const el = document.getElementById(id);
+    el.innerHTML = items.map(item => `
+      <div class="timeline-item">
+        <div class="timeline-period">${item.period}</div>
+        <div class="timeline-title">${item.title}</div>
+        <div class="timeline-company">${item.company}</div>
+        <div class="timeline-desc">${item.desc}</div>
+      </div>
+    `).join('');
+  }
+
+  function renderCerts() {
+    const grid = document.getElementById('certs-grid');
+    if (!grid) return;
+    grid.innerHTML = CERTIFICATIONS.map(c => `
+      <div class="cert-card">
+        <div class="cert-platform">${c.platform}</div>
+        <div class="cert-name">${c.name}</div>
+        <div class="cert-year">${c.year}</div>
+      </div>
+    `).join('');
+  }
+
+  function applyTranslations() {
+    const t = i18n[currentLang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key]) el.textContent = t[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      if (t[key]) el.innerHTML = t[key];
+    });
+    document.getElementById('lang-toggle').textContent = currentLang === 'es' ? 'EN' : 'ES';
+    renderProjects(currentFilter);
+  }
+
+  /* ============================================================
+     SCROLL REVEAL
+  ============================================================ */
+  function initReveal() {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  }
+
+  function initSkillBars() {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.skill-fill').forEach(fill => {
+            fill.style.width = fill.dataset.level + '%';
+          });
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    const grid = document.getElementById('skills-grid');
+    if (grid) obs.observe(grid);
+  }
+
+  /* ============================================================
+     EVENTS
+  ============================================================ */
+  window.addEventListener('scroll', () => {
+    const header = document.getElementById('site-header');
+    header.classList.toggle('scrolled', window.scrollY > 60);
   });
-  document.getElementById('form-success').classList.add('show');
-});
-```
 
-### 9. Agregar nuevos idiomas
-Agrega una nueva clave al objeto `i18n`:
-```js
-const i18n = {
-  es: { /* ... */ },
-  en: { /* ... */ },
-  fr: { /* versión francesa */ }
-};
-```
-Y ajusta el botón de idioma para ciclar entre los 3.
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const html = document.documentElement;
+    html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
 
-### 10. Cambiar colores
-Al inicio del CSS, edita las variables:
-```css
-:root {
-  --gold: #C9A96E;     /* Color de acento principal */
-  --gold-light: #E4CFA0;
-  --gold-dim: #8A6F42;
-}
-```
+  document.getElementById('lang-toggle').addEventListener('click', () => {
+    currentLang = currentLang === 'es' ? 'en' : 'es';
+    document.documentElement.setAttribute('lang', currentLang);
+    applyTranslations();
+  });
 
----
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  });
 
-## SEO — Personalizar meta tags
-Al inicio del HTML, edita:
-```html
-<meta name="description" content="Tu descripción..." />
-<meta property="og:title" content="Tu nombre — Tu especialidad" />
-<meta property="og:description" content="Tu descripción..." />
-<title>Tu nombre — Tu especialidad</title>
-```
+  document.querySelectorAll('#mobile-menu a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.remove('open');
+    });
+  });
 
----
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      renderProjects(currentFilter);
+    });
+  });
 
-## Características incluidas
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-overlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('modal-overlay')) closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowRight' && document.getElementById('modal-overlay').classList.contains('open')) {
+      if (galleryIndex < galleryImages.length - 1) setGalleryImage(galleryIndex + 1);
+    }
+    if (e.key === 'ArrowLeft' && document.getElementById('modal-overlay').classList.contains('open')) {
+      if (galleryIndex > 0) setGalleryImage(galleryIndex - 1);
+    }
+  });
 
-- ✅ Diseño dark/light mode (toggle)
-- ✅ Soporte bilingüe ES/EN
-- ✅ Filtro de proyectos por categoría
-- ✅ Modal de detalle de proyecto
-- ✅ Animaciones de scroll reveal
-- ✅ Barras de habilidades animadas
-- ✅ Timeline de experiencia y educación
-- ✅ Formulario de contacto (simulado, listo para Formspree)
-- ✅ 100% responsive / mobile-first
-- ✅ SEO básico con meta tags
-- ✅ Accesibilidad básica (aria-labels, semántica HTML5)
-- ✅ Sin dependencias — un solo archivo
-- ✅ Listo para desplegar (Netlify, Vercel, GitHub Pages)
+  document.getElementById('img-prev').addEventListener('click', () => {
+    if (galleryIndex > 0) setGalleryImage(galleryIndex - 1);
+  });
+  document.getElementById('img-next').addEventListener('click', () => {
+    if (galleryIndex < galleryImages.length - 1) setGalleryImage(galleryIndex + 1);
+  });
+
+  document.getElementById('contact-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const btn = e.target.querySelector('[type="submit"]');
+    btn.textContent = '...';
+    setTimeout(() => {
+      document.getElementById('form-success').classList.add('show');
+      e.target.reset();
+      btn.textContent = i18n[currentLang]['contact.send'];
+    }, 1200);
+  });
+
+  document.getElementById('cv-download-btn').addEventListener('click', e => {
+    e.preventDefault();
+    // Para descarga real: window.open('cv/CV_Kevin_Navarrete.pdf', '_blank');
+    window.open('https://www.behance.net/kevinnavarrete1', '_blank');
+  });
+
+  /* ============================================================
+     INIT
+  ============================================================ */
+  renderProjects();
+  renderSkills();
+  renderTools();
+  renderTimeline('timeline-exp', EXPERIENCE);
+  renderTimeline('timeline-edu', EDUCATION);
+  renderCerts();
+  applyTranslations();
+  initReveal();
+  initSkillBars();
+  </script>
+</body>
+</html>
